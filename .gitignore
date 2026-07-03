@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+
+.env
+
+data/vectordb/
+
+data/reports/
+
+*.pdf
+
+*.log
+
+.vscode/
+.idea/
