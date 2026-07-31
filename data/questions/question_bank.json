@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q1",
+    "category": "Python",
+    "question": "What is the difference between list and tuple in Python, and when would you use one over the other in terms of performance and safety?",
+    "expected_topics": ["mutability", "memory allocation", "hashing", "iteration speed"]
+  },
+  {
+    "id": "q2",
+    "category": "Python",
+    "question": "Explain how Python's memory management works. How does the garbage collector handle reference cycles?",
+    "expected_topics": ["reference counting", "generational garbage collection", "gc module", "weak references"]
+  },
+  {
+    "id": "q3",
+    "category": "Python",
+    "question": "What are decorators in Python? Write a simple custom decorator that logs the execution time of a function.",
+    "expected_topics": ["higher-order functions", "closures", "functools.wraps", "logging"]
+  },
+  {
+    "id": "q4",
+    "category": "System Design",
+    "question": "How would you design a scalable rate limiter for a public web API? What algorithms and data stores would you consider?",
+    "expected_topics": ["token bucket", "leaky bucket", "sliding window log", "Redis", "scalability", "concurrency"]
+  },
+  {
+    "id": "q5",
+    "category": "System Design",
+    "question": "Explain the CAP theorem. If you have to design a global financial transaction system, which two properties would you prioritize and why?",
+    "expected_topics": ["Consistency", "Availability", "Partition Tolerance", "ACID", "eventual consistency", "two-phase commit"]
+  },
+  {
+    "id": "q6",
+    "category": "System Design",
+    "question": "How do SQL databases differ from NoSQL databases in terms of scaling, transactions, and schema flexibility? When would you choose one over the other?",
+    "expected_topics": ["vertical vs horizontal scaling", "ACID vs BASE", "strict schema vs dynamic schema", "sharding"]
+  },
+  {
+    "id": "q7",
+    "category": "Frontend",
+    "question": "Explain the difference between Virtual DOM and Shadow DOM in web development. How does React use the Virtual DOM to optimize rendering?",
+    "expected_topics": ["reconciliation", "diffing algorithm", "web components", "encapsulation"]
+  },
+  {
+    "id": "q8",
+    "category": "Frontend",
+    "question": "What are some strategies to optimize the loading performance of a large React single-page application (SPA)?",
+    "expected_topics": ["code splitting", "lazy loading", "dynamic imports", "SSR", "CDN", "bundle size reduction"]
+  },
+  {
+    "id": "q9",
+    "category": "Frontend",
+    "question": "What is closure in JavaScript? Give a practical scenario where closures are useful in modern frontend engineering.",
+    "expected_topics": ["lexical environment", "encapsulation", "state preservation", "callbacks"]
+  },
+  {
+    "id": "q10",
+    "category": "Databases",
+    "question": "What are database indexes? How do they speed up read queries, and what is the trade-off regarding write performance?",
+    "expected_topics": ["B-Tree", "Hash Index", "Disk I/O", "indexes overhead", "index scan vs table scan"]
+  },
+  {
+    "id": "q11",
+    "category": "Databases",
+    "question": "Explain database transaction isolation levels. What is a dirty read, non-repeatable read, and phantom read?",
+    "expected_topics": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable", "locks", "MVCC"]
+  },
+  {
+    "id": "q12",
+    "category": "Behavioral",
+    "question": "Tell me about a time when you faced a conflict with a teammate or stakeholder on a technical design decision. How did you resolve it?",
+    "expected_topics": ["communication", "compromise", "data-driven decisions", "active listening", "professionalism"]
+  },
+  {
+    "id": "q13",
+    "category": "Behavioral",
+    "question": "Describe a scenario where you had to work with tight deadlines and incomplete requirements. How did you manage to deliver quality output?",
+    "expected_topics": ["prioritization", "MVP", "clear communication", "agile mindset", "scope management"]
+  },
+  {
+    "id": "q14",
+    "category": "Behavioral",
+    "question": "What is your approach to learning new technologies or frameworks when starting a project? Can you share a recent example?",
+    "expected_topics": ["hands-on projects", "official documentation", "mentorship", "rapid prototyping"]
+  },
+  {
+    "id": "q15",
+    "category": "Backend",
+    "question": "How do REST APIs compare to GraphQL and gRPC? In what scenarios would you prefer one over the others?",
+    "expected_topics": ["HTTP verbs", "over-fetching/under-fetching", "schemas", "HTTP/2", "protocol buffers", "network efficiency"]
+  },
+  {
+    "id": "q16",
+    "category": "Backend",
+    "question": "What is synchronous vs asynchronous programming? Explain how asynchronous event loops work in frameworks like Node.js or Python's asyncio.",
+    "expected_topics": ["non-blocking I/O", "coroutines", "single-threaded event loop", "thread pool worker"]
+  }
+]
