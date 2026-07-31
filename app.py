@@ -4,6 +4,7 @@ import time
 from resume.parser import ResumeParser
 from resume.extractor import ResumeExtractor
 from resume.profile import ProfileManager
+from interview.matcher import JDMatcher
 from interview.manager import InterviewManager
 from interview.evaluator import InterviewEvaluator
 from reports.pdf_generator import PDFReportGenerator
@@ -126,6 +127,8 @@ if "resume_text" not in st.session_state:
     st.session_state.resume_text = ""
 if "job_desc" not in st.session_state:
     st.session_state.job_desc = ""
+if "jd_analysis" not in st.session_state:
+    st.session_state.jd_analysis = None
 if "manager" not in st.session_state:
     st.session_state.manager = None
 if "active_question" not in st.session_state:
@@ -150,12 +153,19 @@ if st.session_state.step != "setup":
     # Show active info in Sidebar during interview
     st.sidebar.subheader("Active Session Info")
     st.sidebar.info(f"**Candidate:** {st.session_state.candidate_name}\n\n**Email:** {st.session_state.candidate_email}")
+    
+    if st.session_state.jd_analysis:
+        st.sidebar.metric(
+            label="Job Compatibility Match",
+            value=f"{st.session_state.jd_analysis.get('match_score', 50)}%"
+        )
     st.sidebar.divider()
     
     if st.sidebar.button("Restart Session"):
         st.session_state.step = "setup"
         st.session_state.candidate_profile = None
         st.session_state.resume_text = ""
+        st.session_state.jd_analysis = None
         st.session_state.manager = None
         st.session_state.active_question = None
         st.session_state.evaluation_report = None
@@ -191,13 +201,13 @@ if st.session_state.step == "setup":
     st.divider()
     
     # Start button
-    if st.button("Start Mock Interview"):
+    if st.button("Start Compatibility Analysis"):
         if not uploaded_file:
             st.error("Please upload a resume first.")
         elif not st.session_state.job_desc.strip():
             st.error("Please provide a job description.")
         else:
-            with st.spinner("Parsing resume details..."):
+            with st.spinner("Analyzing resume and running compatibility match..."):
                 # Save uploaded file temporarily
                 os.makedirs(RESUMES_DIR, exist_ok=True)
                 temp_pdf_path = os.path.join(RESUMES_DIR, uploaded_file.name)
@@ -220,6 +230,11 @@ if st.session_state.step == "setup":
                 # Save parsed JSON profile
                 ProfileManager().save(profile, "active_profile")
 
+                # Perform compatibility analysis against JD
+                matcher = JDMatcher()
+                analysis = matcher.analyze_fit(profile.model_dump(), st.session_state.job_desc)
+                st.session_state.jd_analysis = analysis
+
                 # Initialize interview manager
                 manager = InterviewManager(total_questions=question_count)
                 # Seed the RAG matching questions
@@ -237,9 +252,52 @@ if st.session_state.step == "setup":
                 )
                 st.session_state.active_question = first_turn
                 
-                # Advance step
-                st.session_state.step = "interview"
+                # Transition to matching step
+                st.session_state.step = "matching"
                 st.rerun()
+
+# ----------------- STEP 1.5: MATCHING DISPLAY -----------------
+elif st.session_state.step == "matching":
+    st.title("📊 Resume & Job Description Compatibility Match")
+    analysis = st.session_state.jd_analysis
+    
+    col1, col2 = st.columns([1, 2], gap="large")
+    
+    with col1:
+        st.markdown(f"""
+        <div class="metric-card" style="margin-top: 20px;">
+            <div class="metric-value">{analysis.get('match_score')}%</div>
+            <div class="metric-label">JD Compatibility Match</div>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown(" ")
+        st.markdown("### Recruiter Summary")
+        st.info(analysis.get('analysis_summary', 'Compatibility matching completed successfully.'))
+        
+    with col2:
+        sc1, sc2 = st.columns(2)
+        with sc1:
+            st.markdown("#### ✅ Matching Keywords/Skills")
+            for skill in analysis.get('matching_skills', []):
+                st.success(skill)
+            if not analysis.get('matching_skills'):
+                st.write("No direct matching keywords found.")
+                
+        with sc2:
+            st.markdown("#### ⚠️ Missing/Gap Skills")
+            for skill in analysis.get('missing_skills', []):
+                st.error(skill)
+            if not analysis.get('missing_skills'):
+                st.write("No explicit skill gaps identified!")
+
+    st.divider()
+    
+    st.markdown("<p style='text-align: center; color: #94A3B8;'>You are now ready to meet the interview panel. They will test you on both your strengths and identified gaps.</p>", unsafe_allow_html=True)
+    col_btn1, col_btn2, col_btn3 = st.columns([1, 1, 1])
+    with col_btn2:
+        if st.button("Proceed to Interview Panel Workspace ➔", use_container_width=True):
+            st.session_state.step = "interview"
+            st.rerun()
 
 # ----------------- STEP 2: LIVE INTERVIEW -----------------
 elif st.session_state.step == "interview":

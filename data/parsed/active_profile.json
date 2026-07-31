@@ -1,0 +1,40 @@
+{
+    "name": "DIVYA R. PATIL",
+    "email": "divyapatil1175@gmail.com",
+    "phone": "+91-9699988093",
+    "linkedin": "https://www.linkedin.com/in/divya-patil-0769b6321",
+    "github": "https://github.com/divyapatil1175",
+    "portfolio": null,
+    "education": [
+        "Bachelor of Engineering — Artificial Intelligence & Data Science | Indira College of Engineering and Management, Pune (SPPU) | 2027",
+        "Higher Secondary Certificate (HSC) | Symbiosis Junior College | 2023",
+        "Secondary School Certificate (SSC) | Lion's Club Education Association English Medium School | 2019"
+    ],
+    "experience": [
+        "Web Developer Intern | Centre for Development of Advanced Computing (C-DAC), Pune | Feb 2026 – Present: Developed Django-based web applications using Python, contributing to enterprise software solutions including a Railway Ticket Management System.; Designed and implemented an AI-powered Retrieval-Augmented Generation (RAG) assistant for intelligent document Q&A using hybrid retrieval (BM25, dense/BGE embeddings, FAISS, Cross-Encoder reranking).; Built document preprocessing pipelines: JSON parsing, chunking, metadata extraction, title detection, and citation generation.; Integrated Ollama-based LLMs with semantic retrieval using Streamlit for interactive AI applications."
+    ],
+    "skills": [
+        "Programming",
+        "Python, JavaScript, SQL, HTML, CSS",
+        "AI / ML",
+        "Machine Learning, Deep Learning, NLP, LLMs, RAG, LangChain, Transformers, Prompt Engineering",
+        "Data Analytics",
+        "Pandas, NumPy, Matplotlib, Seaborn, EDA, Statistical Analysis, Data Visualization",
+        "Frameworks / DB",
+        "Django, Streamlit, Bootstrap • MySQL, SQLite, FAISS, ChromaDB",
+        "Tools / Core",
+        "Git, GitHub, VS Code • DBMS, Operating Systems, OOP, SDLC"
+    ],
+    "projects": [
+        "{'name': 'AI Parallel Self', 'tech_stack': 'Python, LLMs, Multi-Agent Systems, Streamlit, Prompt Engineering', 'description': 'A multi-agent AI system simulating career personas, integrating reasoning and memory for behavior-aware career guidance.'}",
+        "{'name': 'AI Interview Panel Simulator', 'tech_stack': 'Python, Streamlit, LLMs, RAG, FAISS, Ollama', 'description': 'An AI-powered interview platform generating role-specific questions and evaluating responses with RAG-based feedback.'}",
+        "{'name': 'Retail Sales Analysis Dashboard', 'tech_stack': 'Python, Pandas, NumPy, Matplotlib, Seaborn', 'description': 'An EDA on retail sales data with interactive dashboards surfacing sales trends and customer insights.'}"
+    ],
+    "certifications": [
+        "{'name': 'NPTEL – Python for Data Science'}",
+        "{'name': 'NPTEL – Database Management Systems'}",
+        "{'name': 'SWAYAM – Environmental Studies'}"
+    ],
+    "achievements": [],
+    "summary": "Motivated AI & Data Science undergraduate with hands-on experience in software development, Machine Learning, Data Analytics, LLMs, and Retrieval-Augmented Generation (RAG). Passionate about building intelligent, scalable applications and leveraging AI-driven solutions to solve real-world problems."
+}
